@@ -366,13 +366,14 @@ test("a server that never answers: gives up after --wait", async () => {
 });
 
 test("a slow server: warned, and big steps are skipped", async () => {
-  const sim = await startSim({ face: "plain", ctx: 200_000, rule: rules.noLimit, speed: 6000 });
+  // 9,200 tokens take 3 seconds here and 18,400 take 6. The limit is between the two, with room for a busy computer.
+  const sim = await startSim({ face: "plain", ctx: 200_000, rule: rules.noLimit, speed: 3000 });
   let speed = 0;
   const chat = new Chat(`${sim.url}/v1`, "sim-model", "unknown", 5000);
-  const m = await measure(chat, {}, { max: 100_000, full: false, patience: 2 }, {
+  const m = await measure(chat, {}, { max: 100_000, full: false, patience: 4.6 }, {
     lookUp: async () => ({}), onStep() {}, beforeBig: async () => {}, onSpeed: (s) => { speed = s; },
   });
-  assert.ok(speed > 2000 && speed < 7000, `speed ${speed}`);
+  assert.ok(speed > 1000 && speed < 3100, `speed ${speed}`);
   assert.equal(m.stoppedBecause, "time");
   assert.equal(m.overflow, "not-reached");
   assert.ok(m.testedUpTo > 8000 && m.testedUpTo < 20_000, `tested ${m.testedUpTo}`);

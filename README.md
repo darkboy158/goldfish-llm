@@ -80,8 +80,8 @@ says "unclear" and tells you why.
 ## What it cannot do
 
 - **It cannot tell a lying server from a weak model in every case.** If the server also counts the
-  tokens that it threw away, and the model is weak, goldfish can believe the server and blame the model. A stronger
-  model on the same server gives a clear answer.
+  tokens that it threw away, and it names a wrong setting or the model is very weak, goldfish believes the server and
+  blames the model.
 - **Without token counts, sizes are estimates.** They can be off by half. The report says so.
 - **It does not measure how smart the model is.** A model can read everything and still give bad answers.
 - **It tests one tool call,** the simplest one. A pass does not mean that long agent sessions work.
@@ -98,19 +98,23 @@ LM Studio, llama.cpp or vLLM was used. macOS, Linux and Node 20 were not tried.
 or crash, count tokens wrong, only stream, never stream, need a key or are slow. They also cover healthy servers and
 weak models, which must not be blamed.
 
-**300 random servers** (`npm run holdout -- 20270102`), made by a generator that mixes server, size, model, tokenizer
-and faults. Two of its ways to cut a prompt exist nowhere else in the project.
+**Random servers** (`npm run holdout -- 77 1500`), made by a generator that mixes server, size, model, tokenizer and
+faults. Two of its ways to cut a prompt exist nowhere else in the project.
 
-| | Right | Careful: said "unclear", but the answer could be found | Wrong |
-| --- | --- | --- | --- |
-| Set 1, first try | 244 | 50 | 6 |
-| Set 2, after fixes | 286 | 12 | 2 |
-| Set 3, final version | **291** | **9** | **0** |
+| | Servers | Right | Careful: said "unclear", but the answer could be found | Wrong |
+| --- | --- | --- | --- | --- |
+| Seed 20261225, first try | 300 | 244 | 50 | 6 |
+| Seed 20270101, after fixes | 300 | 286 | 12 | 2 |
+| Seed 20270102, final version | 300 | 291 | 9 | 0 |
+| Seed 77, final version | 1,500 | **1,463** | **32** | **5** |
 
-Each set was new when it was used, and the misses were then used to fix the tool. Most of the 50 in set 1 came from a
-mistake in one simulated server, not in goldfish. Two mistakes in the answer key were corrected as well. The prompts are
-random, so a new run can differ by one or two. On set 2 the final version still gets 1 wrong: a server that reports
-a wrong token count and a wrong setting, with a weak model.
+Each set was new when it was used. The misses in the first two were then used to fix the tool, and seeds 1 to 7 were
+used for tuning in between. Most of the 50 in the
+first set came from a mistake in one simulated server, not in goldfish, and two mistakes in the answer key were
+corrected. The prompts are random, so a new run can differ by a few.
+
+The 5 wrong ones: four times the server counted tokens that it had thrown away, and goldfish blamed the model. Once the
+server gave no token count, the verdict was right, but the size was 43% too low.
 
 If you run goldfish on a real server, an issue with your `--json` output would help a lot. It contains the model name
 and the address you typed, but no key.

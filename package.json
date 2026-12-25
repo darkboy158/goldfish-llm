@@ -1,0 +1,48 @@
+{
+  "name": "goldfish-llm",
+  "version": "0.1.0",
+  "description": "Find out how much of your prompt a local model server really reads, and whether it drops the rest without telling you.",
+  "type": "module",
+  "bin": {
+    "goldfish-llm": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "check": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "holdout": "node scripts/test.mjs holdout",
+    "sim": "node scripts/sim.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "picture": "node scripts/picture.mjs"
+  },
+  "keywords": [
+    "ollama",
+    "lm-studio",
+    "llama.cpp",
+    "vllm",
+    "context-window",
+    "num_ctx",
+    "truncation",
+    "local-llm",
+    "cli"
+  ],
+  "author": "Haji Gadirov",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/darkboy158/goldfish-llm.git"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

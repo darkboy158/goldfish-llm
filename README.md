@@ -144,4 +144,4 @@ related questions.
 
 ## Credit
 
-Designed by Haji Gadirov, built with Claude Code. [MIT licence](LICENSE).
+Made by Haji Gadirov with Claude Code. [MIT licence](LICENSE).
